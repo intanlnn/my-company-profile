@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         Int        @id @default(autoincrement())
+  email      String     @unique
+  password   String
+  role       Role       @default(PENDAFTAR)
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  // Relasi
+  pendaftar  Pendaftar?
+  admin      Admin?
+}
+
+model Pendaftar {
+  id               Int      @id @default(autoincrement())
+  userId           Int      @unique
+  nama             String
+  nik              String
+  tempatLahir      String
+  tanggalLahir     DateTime
+  jenisKelamin     String
+  tinggi           Int
+  berat            Int
+  alamat           String
+  telepon          String
+  pendidikan       String
+  instansi         String
+  fotoKK           String
+  fotoKTP          String
+  fotoIjazah       String
+  fotoDiri         String
+  fotoSKCK         String
+  fotoKartuSehat   String
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt 
+
+  user             User     @relation(fields: [userId], references: [id])
+}
+
+model Admin {
+  id          Int      @id @default(autoincrement())
+  userId      Int      @unique
+  username    String   @unique
+  nama        String
+  password    String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt 
+
+  user        User     @relation(fields: [userId], references: [id])
+}
+
+model Artikel {
+  id        Int      @id @default(autoincrement())
+  judul     String
+  tanggal   DateTime @default(now())
+  penulis   String
+  gambar    String
+  isi       String?
+}
+
+enum Role {
+  ADMIN
+  PENDAFTAR
+}
